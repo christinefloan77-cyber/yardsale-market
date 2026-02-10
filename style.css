@@ -1,0 +1,334 @@
+/* Main stylesheet for the Yard Sale marketplace demo.  This file defines a
+   clean and modern aesthetic that makes it easy for users to navigate,
+   list items and browse for bargains.  Basic responsive rules are
+   included so the site adapts gracefully on mobile devices. */
+
+/* Reset some basic elements for consistency across browsers */
+body, h1, h2, h3, h4, h5, h6, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* Use a modern font throughout the site for a more stylish appearance */
+body {
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+header {
+  background-color: #0b5e5a;
+  color: #fff;
+  padding: 15px 20px;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+header .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+header ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+header ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s ease-in-out;
+}
+
+header ul li a:hover {
+  color: #ffde59;
+}
+
+/* Hero section */
+/* Hero section displays only the background image. No text overlay. */
+.hero {
+  background-image: url('images/hero.png');
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  min-height: 350px;
+}
+
+/* Remove unused hero-overlay styling since we're not overlaying text */
+.hero-overlay {
+  display: none;
+}
+
+/* Remove hero-content styling as it's no longer used */
+.hero-content {
+  display: none;
+}
+
+/* Reset hero headings; moved to hero-info section */
+.hero h1 {
+  display: none;
+}
+
+/* Hide hero paragraph (now in hero-info) */
+.hero p {
+  display: none;
+}
+
+/* Style call-to-action buttons (applies for hero-info) */
+.cta-buttons a {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 25px;
+  border-radius: 5px;
+  background-color: #0b5e5a;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+  border: 2px solid #0b5e5a;
+}
+
+/* Secondary button variation */
+.cta-buttons a.secondary {
+  background-color: transparent;
+  color: #0b5e5a;
+  border: 2px solid #0b5e5a;
+}
+
+/* Hover effect for call-to-action buttons */
+.cta-buttons a:hover {
+  background-color: #148f85;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* New section below the hero image containing information and CTAs */
+.hero-info {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #ffffff;
+}
+
+.hero-info h1 {
+  font-size: 2.6rem;
+  color: #0b5e5a;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.hero-info p {
+  font-size: 1.1rem;
+  color: #0b5e5a;
+  margin: 0 auto 30px auto;
+  max-width: 700px;
+}
+
+/* Section styling */
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  color: #0b5e5a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.how-it-works {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.how-it-works .step {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 20px;
+  flex: 1;
+  min-width: 260px;
+  text-align: center;
+}
+
+.how-it-works .step h3 {
+  font-size: 1.4rem;
+  color: #0b5e5a;
+  margin-bottom: 10px;
+}
+
+.how-it-works .step p {
+  font-size: 0.95rem;
+}
+
+.pricing {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.pricing p {
+  margin: 10px 0;
+  font-size: 1rem;
+}
+
+.pricing .price {
+  font-size: 2rem;
+  color: #0b5e5a;
+  font-weight: bold;
+}
+
+/* Card list for browse page */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  width: 300px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card .card-content {
+  padding: 15px;
+}
+
+.card .card-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #0b5e5a;
+}
+
+.card .card-content p {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.card .card-content .price-tag {
+  font-size: 1.2rem;
+  color: #ff8c00;
+  font-weight: bold;
+}
+
+.footer {
+  background-color: #0b5e5a;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.form-wrapper {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 30px 20px;
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.form-wrapper label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-wrapper input[type="text"],
+.form-wrapper textarea,
+.form-wrapper input[type="number"],
+.form-wrapper input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-wrapper button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background-color: #0b5e5a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+
+/* Payment link button styling for listing fee */
+.form-wrapper .payment-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px;
+  background-color: #0b5e5a;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 10px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.form-wrapper .payment-btn:hover {
+  background-color: #148f85;
+}
+.form-wrapper button:hover {
+  background-color: #148f85;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .how-it-works {
+    flex-direction: column;
+  }
+  header ul {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  header nav {
+    align-items: flex-start;
+  }
+}
